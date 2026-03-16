@@ -1,0 +1,18 @@
+[package]
+name = "mlua-serde-derive"
+description = "proc macro to automate implementing IntoLua and FromLua on serde values"
+repository = "https://github.com/hexedtech/mlua-serde-derive"
+authors = [
+	"alemi <me@alemi.dev>",
+]
+license = "GPL-3.0-only"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+proc-macro = true
+
+[dependencies]
+syn = { version = "2.0", features = ["full"] }
+quote = "1.0"
+proc-macro2 = "1.0"
