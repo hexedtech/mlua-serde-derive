@@ -20,7 +20,10 @@ pub fn generate_impls(input: TokenStream) -> Result<TokenStream, syn::Error> {
 		impl mlua::IntoLua for #name {
 			fn into_lua(self, lua: &mlua::Lua) -> mlua::Result<mlua::Value> {
 				use mlua::LuaSerdeExt;
-				lua.to_value(&self)
+				let opts = mlua::SerializeOptions::new()
+					.serialize_none_to_null(false)
+					.serialize_unit_to_null(false);
+				lua.to_value_with(&self, opts)
 			}
 		}
 	})
